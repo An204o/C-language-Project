@@ -21,4 +21,4 @@ terraform plan            # expect: No changes
 terraform destroy
 ```
 Behind a TLS-intercepting proxy, set `build_args`, `build_network_mode` and an `app/extra-ca.crt`
-(all git-ignored / optional). Evidence logs are in `evidence/`.
+(all git-ignored / optional). Evidence logs and screenshots (rendered from captured command output) are in `evidence/`.
