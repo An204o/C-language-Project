@@ -1,0 +1,34 @@
+### versions
+Terraform v1.9.8
+on linux_amd64
++ provider registry.terraform.io/kreuzwerker/docker v3.9.0
+docker client 29.9.3 / server 29.9.3
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+### fmt/validate
+fmt-ok
+Success! The configuration is valid.
+
+### plan
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
+### apply
+
+Error: Error running legacy build: process "/bin/sh -c pip install --no-cache-dir -r requirements.txt" did not complete successfully: exit code: 1
+
+
+
+  with docker_image.app,
+  on main.tf line 22, in resource "docker_image" "app":
+  22: resource "docker_image" "app" {
+
+docker_network.app: Creating...
+docker_image.app: Creating...
+docker_volume.redis_data: Creation complete after 0s [id=redis-data]
+docker_network.app: Creation complete after 2s [id=fef4567306f728bb27bce021700a11f3eca06f1d6cee8726b5f48cca8dd9e0ba]
+docker_image.redis: Creation complete after 3s [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine]
+docker_container.redis: Creating...
+docker_container.redis: Creation complete after 0s [id=8e2c0a160a84d0cdda5fa10b75d504a9748016a5c79653124d8ad1804fda35c0]
+docker_image.app: Still creating... [10s elapsed]
