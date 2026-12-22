@@ -6,11 +6,12 @@ from pydantic import BaseModel, Field
 
 from reflex.loop.orchestrator import Orchestrator
 from reflex.memory.store import LessonStore
-from reflex.providers.mock import MockProvider
+from reflex.providers.errors import ProviderError
+from reflex.providers.factory import make_provider
 
 app = FastAPI(title="Reflex")
 memory = LessonStore("reflex.db")
-provider = MockProvider()  # replaced by Ollama/HF adapters in the next phase
+provider = make_provider()
 
 
 class ChatRequest(BaseModel):
@@ -27,8 +28,11 @@ async def chat(req: ChatRequest) -> StreamingResponse:
     orch = Orchestrator(provider, memory)
 
     async def events():
-        async for event in orch.stream(req.message):
-            yield f"data: {json.dumps(event)}\n\n"
+        try:
+            async for event in orch.stream(req.message):
+                yield f"data: {json.dumps(event)}\n\n"
+        except ProviderError as exc:  # surface backend failures to the client stream
+            yield f"data: {json.dumps({'type': 'error', 'message': str(exc)})}\n\n"
 
     return StreamingResponse(events(), media_type="text/event-stream")
 
